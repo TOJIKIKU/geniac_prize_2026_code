@@ -103,7 +103,7 @@ def test_native_reward_does_not_enumerate_legacy_demo_groundings(r1pro_b1k):
 
 
 @pytest.mark.parametrize("task_id,activity,goal_words", [
-    ("picking_up_radio", "turning_on_radio", ("switch on", "radio")),
+    ("turning_on_radio", "turning_on_radio", ("switch on", "radio")),
     ("picking_up_trash", "picking_up_trash", ("all three", "cans", "inside", "trash can")),
 ])
 def test_public_instructions_describe_native_goal_instead_of_pickup(
@@ -114,6 +114,7 @@ def test_public_instructions_describe_native_goal_instead_of_pickup(
 
     root = Path(__file__).resolve().parents[1]
     pack = yaml.safe_load((root / "taskpacks/original/pack.yaml").read_text())
+    assert all(task["task_id"] != "picking_up_radio" for task in pack["tasks"])
     task = next(task for task in pack["tasks"] if task["task_id"] == task_id)
     cfg = task.get("env_kwargs", {}).get("controller_cfg", "r1pro_primitives.yaml")
     controller = yaml.safe_load((root / "capx/envs/simulators/configs" / cfg).read_text())

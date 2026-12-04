@@ -1888,7 +1888,7 @@ tasks:
     mode: fixed
     seeds:
     - 0
-- task_id: picking_up_radio
+- task_id: turning_on_radio
   embodiment: r1pro
   simulator: behavior
   instruction: Switch on the red radio on the table.
